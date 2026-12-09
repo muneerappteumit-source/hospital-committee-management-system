@@ -7,7 +7,7 @@ from fastapi.staticfiles import StaticFiles
 from routers.auth import router as auth_router
 from routers.members import router as members_router
 from routers.reference import router as reference_router
-
+from routers.reports import router as reports_router
 
 PROJECT_ROOT = Path(__file__).resolve().parent
 
@@ -50,7 +50,7 @@ app.mount(
 app.include_router(auth_router)
 app.include_router(members_router)
 app.include_router(reference_router)
-
+app.include_router(reports_router)
 
 @app.get("/")
 def root():
