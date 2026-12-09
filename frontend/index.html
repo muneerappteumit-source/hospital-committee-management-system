@@ -1,0 +1,948 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Committee Management System - Login</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/select2-bootstrap-5-theme@1.3.0/dist/select2-bootstrap-5-theme.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/flatpickr.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/summernote@0.9.1/dist/summernote-lite.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="bg-light">
+
+<div class="container py-5">
+
+    <!-- LOGIN VIEW -->
+    <div id="loginView" class="login-screen">
+
+        <div class="login-shell">
+
+            <!-- LEFT BRANDING PANEL -->
+            <div class="login-brand-panel">
+
+                <div class="login-brand-content">
+
+                    <div class="login-brand-logo">
+                        <i class="bi bi-people-fill"></i>
+                    </div>
+
+                    <div class="login-brand-label">COMMITTEE PORTAL</div>
+
+                    <h1>Committee<br>Management System</h1>
+
+                    <p class="login-brand-description">
+                        A centralized platform to manage committee members,
+                        professional information, and organizational records.
+                    </p>
+
+                    <div class="login-brand-divider"></div>
+
+                    <div class="login-brand-feature">
+                        <i class="bi bi-shield-check"></i>
+                        <span>Secure member management</span>
+                    </div>
+
+                    <div class="login-brand-feature">
+                        <i class="bi bi-person-lines-fill"></i>
+                        <span>Organized member directory</span>
+                    </div>
+
+                    <div class="login-brand-feature">
+                        <i class="bi bi-folder-check"></i>
+                        <span>Centralized document management</span>
+                    </div>
+
+                </div>
+
+                <div class="login-brand-footer">
+                    Committee Management System
+                </div>
+
+            </div>
+
+            <!-- RIGHT LOGIN PANEL -->
+            <div class="login-form-panel">
+
+                <div class="login-form-content">
+
+                    <div class="login-mobile-logo">
+                        <i class="bi bi-people-fill"></i>
+                    </div>
+
+                    <div class="login-heading">
+                        <span class="login-eyebrow">WELCOME BACK</span>
+
+                        <h2>Sign in to your account</h2>
+
+                        <p>
+                            Enter your credentials to access the management portal.
+                        </p>
+                    </div>
+
+                    <form id="loginForm" x-data="loginApp">
+
+                        <!-- EMAIL -->
+                        <div class="login-field mb-4">
+
+                            <label for="email" class="form-label">
+                                Email Address
+                            </label>
+
+                            <div class="login-input-wrapper">
+                                <i class="bi bi-envelope"></i>
+
+                                <input
+                                    type="email"
+                                    class="form-control"
+                                    id="email"
+                                    placeholder="Enter your email address"
+                                    autocomplete="username"
+                                    required
+                                >
+                            </div>
+
+                        </div>
+
+                        <!-- PASSWORD -->
+                        <div class="login-field mb-4">
+
+                            <label for="password" class="form-label">
+                                Password
+                            </label>
+
+                            <div class="input-group login-password-wrapper">
+
+                                <span class="input-group-text">
+                                    <i class="bi bi-lock"></i>
+                                </span>
+
+                                <input
+                                    :type="showPassword ? 'text' : 'password'"
+                                    class="form-control"
+                                    id="password"
+                                    placeholder="Enter your password"
+                                    autocomplete="current-password"
+                                    required
+                                >
+
+                                <button
+                                    type="button"
+                                    class="btn login-password-toggle"
+                                    @click="showPassword = !showPassword"
+                                    :aria-label="showPassword ? 'Hide password' : 'Show password'"
+                                >
+                                    <i
+                                        class="bi"
+                                        :class="showPassword ? 'bi-eye-slash' : 'bi-eye'"
+                                    ></i>
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                        <!-- ERROR MESSAGE -->
+                        <div
+                            id="errorMessage"
+                            class="alert alert-danger d-none login-error"
+                            role="alert"
+                        ></div>
+
+                        <!-- LOGIN BUTTON -->
+                        <button
+                            type="submit"
+                            class="btn btn-primary w-100 login-submit"
+                            id="loginButton"
+                        >
+                            <i class="bi bi-box-arrow-in-right me-2"></i>
+                            Sign In
+                        </button>
+
+                    </form>
+
+                    <div class="login-security-note">
+                        <i class="bi bi-shield-lock"></i>
+                        Your account is protected by secure authentication.
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- DASHBOARD VIEW -->
+    <div id="dashboardView" class="d-none">
+
+        <nav class="navbar navbar-expand-lg navbar-dark committee-navbar rounded shadow-sm mb-4 px-3">
+            <a class="navbar-brand" href="#">
+                <i class="bi bi-people-fill me-2"></i>
+                Committee Management
+            </a>
+
+            <div class="ms-auto">
+                <button class="btn btn-outline-light btn-sm" id="logoutButton">
+                    <i class="bi bi-box-arrow-right me-1"></i>Logout
+                </button>
+            </div>
+        </nav>
+
+        <div class="mb-4">
+            <h3 class="dashboard-page-heading">Member Management</h3>
+            <p class="text-muted">Welcome, <span id="dashboardName">Member</span>. Manage your member profile and documents.</p>
+        </div>
+
+
+        <!-- MEMBER PROFILE -->
+        
+<!-- MEMBER PROFILE -->
+<div class="card shadow-sm mb-4">
+    <div class="card-body">
+
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h5 class="mb-0">
+                <i class="bi bi-person-circle me-2"></i>My Profile
+            </h5>
+
+            <button type="button" id="editProfileButton" class="btn btn-primary btn-sm">
+                <i class="bi bi-pencil-square me-1"></i>Edit Profile
+            </button>
+        </div>
+
+        <!-- Profile picture -->
+        <div class="d-flex align-items-center gap-3 mb-4">
+            <img id="profilePicture"
+                 src=""
+                 alt="Profile picture"
+                 class="rounded-circle border d-none"
+                 style="width:110px;height:110px;object-fit:cover;">
+
+            <div>
+                <label for="profilePictureFile" class="form-label fw-semibold">
+                    Profile Picture
+                </label>
+                <input type="file"
+                       id="profilePictureFile"
+                       class="form-control form-control-sm"
+                       accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp">
+                <button type="button"
+                        id="uploadProfilePictureButton"
+                        class="btn btn-primary btn-sm mt-2">
+                    Upload Picture
+                </button>
+                <div id="profilePictureMessage"
+                     class="small mt-2 d-none"></div>
+            </div>
+        </div>
+
+        <!-- Profile information -->
+        <div id="profileDisplay">
+            <div class="row">
+
+                <div class="col-md-6 mb-3">
+                    <label class="form-label text-muted">Member Name</label>
+                    <div id="profileName" class="fw-semibold">Not available</div>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label class="form-label text-muted">Email Address</label>
+                    <div id="profileEmail" class="fw-semibold">Not available</div>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label class="form-label text-muted">Member Code</label>
+                    <div id="profileCode" class="fw-semibold">Not available</div>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label class="form-label text-muted">Member ID</label>
+                    <div id="profileId" class="fw-semibold">Not available</div>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label class="form-label text-muted">Date of Joining</label>
+                    <div id="profileDoj" class="fw-semibold">Not available</div>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label class="form-label text-muted">Gender</label>
+                    <div id="profileGender" class="fw-semibold">Not available</div>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label class="form-label text-muted">Address</label>
+                    <div id="profileAddress" class="fw-semibold">Not available</div>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label class="form-label text-muted">Short Bio</label>
+                    <div id="profileBio" class="fw-semibold">Not available</div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Profile editing form -->
+        <form id="editProfileForm" class="d-none">
+
+            <div id="profileEditMessage" class="alert d-none"></div>
+
+            <div class="row">
+
+                <div class="col-md-6 mb-3">
+                    <label for="editName" class="form-label">Member Name</label>
+                    <input type="text" id="editName" class="form-control"
+                           minlength="2" maxlength="150" required>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label for="editEmail" class="form-label">Email Address</label>
+                    <input type="email" id="editEmail" class="form-control" required>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label for="editDoj" class="form-label">Date of Joining</label>
+                    <input type="date" id="editDoj" class="form-control">
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label for="editGender" class="form-label">Gender</label>
+                    <select id="editGender" class="form-select">
+                        <option value="">Select gender</option>
+                        <option value="Male">Male</option>
+                        <option value="Female">Female</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+
+                <div class="col-12 mb-3">
+                    <label for="editAddress" class="form-label">Address</label>
+                    <textarea id="editAddress" class="form-control" rows="2"></textarea>
+                </div>
+
+                <div class="col-12 mb-3">
+                    <label for="editBio" class="form-label">Short Bio</label>
+                    <textarea id="editBio" class="form-control" rows="3"></textarea>
+                </div>
+
+            </div>
+
+            <div class="d-flex gap-2">
+                <button type="submit" id="saveProfileButton" class="btn btn-success">
+                    <i class="bi bi-check-circle me-1"></i>Save Changes
+                </button>
+
+                <button type="button" id="cancelProfileButton" class="btn btn-secondary">
+                    Cancel
+                </button>
+            </div>
+
+        </form>
+
+    </div>
+</div>
+
+
+
+        <!-- MEMBER MANAGEMENT -->
+        <div class="card shadow-sm mb-4" id="memberManagementCard">
+            <div class="card-body">
+
+                <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                    <div>
+                        <h5 class="mb-1">
+                            <i class="bi bi-people me-2"></i>All Members
+                        </h5>
+                        <p class="text-muted small mb-0">
+                            View and manage committee members.
+                        </p>
+                    </div>
+
+                    <div class="d-flex gap-2">
+                        <button type="button"
+                                class="btn btn-outline-primary btn-sm"
+                                id="refreshMembersButton">
+                            <i class="bi bi-arrow-clockwise me-1"></i>Refresh
+                        </button>
+
+                        <button type="button"
+                                class="btn btn-primary btn-sm d-none"
+                                id="addMemberButton">
+                            <i class="bi bi-person-plus me-1"></i>Add Member
+                        </button>
+                    </div>
+                </div>
+
+                <div class="row g-3 align-items-center mb-3">
+    <div class="col-md-7">
+        <input type="search"
+               class="form-control"
+               id="memberSearch"
+               placeholder="Search by name, email or member code...">
+    </div>
+    <div class="col-md-5 d-flex justify-content-md-end align-items-center gap-2">
+        <span id="memberCount" class="text-muted small">0 members</span>
+        <button type="button" class="btn btn-outline-success btn-sm" id="exportMembersButton">
+            <i class="bi bi-download me-1"></i>Export CSV
+        </button>
+    </div>
+</div>
+
+                <div id="membersMessage" class="text-muted">
+                    Loading members...
+                </div>
+
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle d-none"
+                           id="membersTable">
+
+                        <thead class="table-light">
+    <tr>
+        <th>ID</th>
+        <th>Code</th>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Joining Date</th>
+        <th>Gender</th>
+        <th>Status</th>
+        <th>Actions</th>
+    </tr>
+</thead>
+
+                        <tbody id="membersTableBody"></tbody>
+
+                    </table>
+                </div>
+<div id="membersPagination" class="d-flex justify-content-between align-items-center flex-wrap gap-2 mt-3"></div>
+
+            </div>
+        </div>
+        <!-- END MEMBER MANAGEMENT -->
+        <!-- DOCUMENT UPLOAD -->
+        <div class="card shadow-sm mb-4">
+            <div class="card-body">
+
+                <h5 class="mb-3">
+                    <i class="bi bi-cloud-upload me-2"></i>Upload a Document
+                </h5>
+
+                <form id="documentUploadForm">
+
+                    <div class="mb-3">
+                        <label for="documentType" class="form-label">Document Type</label>
+
+                        <select class="form-select" id="documentType" required>
+                            <option value="">Select document type</option>
+                            <option value="National ID">National ID</option>
+                            <option value="Passport">Passport</option>
+                            <option value="Certificate">Certificate</option>
+                            <option value="Membership Document">Membership Document</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="documentFile" class="form-label">Choose File</label>
+
+                        <input
+                            type="file"
+                            class="form-control"
+                            id="documentFile"
+                            accept=".pdf,.jpg,.jpeg,.png,.doc,.docx"
+                            required
+                        >
+
+                        <small class="text-muted">
+                            PDF, JPG, PNG, DOC or DOCX. Maximum size: 10 MB.
+                        </small>
+                    </div>
+
+                    <div id="documentMessage" class="alert d-none"></div>
+
+                    <button type="submit" class="btn btn-primary" id="uploadDocumentButton">
+                        <i class="bi bi-upload me-2"></i>Upload Document
+                    </button>
+
+                </form>
+            </div>
+        </div>
+
+
+        <!-- DOCUMENT LIST -->
+        <div class="card shadow-sm">
+            <div class="card-body">
+
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h5 class="mb-0">
+                        <i class="bi bi-folder2-open me-2"></i>My Documents
+                    </h5>
+
+                    <button class="btn btn-outline-primary btn-sm"
+                            id="refreshDocumentsButton">
+                        <i class="bi bi-arrow-clockwise me-1"></i>Refresh
+                    </button>
+                </div>
+
+                <div id="documentsMessage" class="text-muted">
+                    Loading documents...
+                </div>
+
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle d-none"
+                           id="documentsTable">
+
+                        <thead>
+                            <tr>
+                                <th>Document</th>
+                                <th>Type</th>
+                                <th>Uploaded</th>
+                                <th>Size</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="documentsTableBody"></tbody>
+                    </table>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+</div>
+
+
+<!-- ADMIN MEMBER ATTACHMENTS MODAL -->
+<div class="modal fade" id="adminAttachmentsModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div>
+                    <h5 class="modal-title">
+                        <i class="bi bi-folder2-open me-2"></i>Member Attachments
+                    </h5>
+                    <small class="text-muted" id="adminAttachmentsMemberName"></small>
+                </div>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"
+                        aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div id="adminAttachmentsMessage" class="text-muted">
+                    Loading attachments...
+                </div>
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle d-none"
+                           id="adminAttachmentsTable">
+                        <thead>
+                            <tr>
+                                <th>Document</th>
+                                <th>Type</th>
+                                <th>Uploaded</th>
+                                <th>Size</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="adminAttachmentsTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline-secondary"
+                        id="refreshAdminAttachmentsButton">
+                    <i class="bi bi-arrow-clockwise me-1"></i>Refresh
+                </button>
+                <button type="button" class="btn btn-secondary"
+                        data-bs-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ADD MEMBER MODAL -->
+<div class="modal fade" id="addMemberModal" tabindex="-1" aria-labelledby="addMemberModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content">
+            <form id="addMemberForm">
+                <div class="modal-header">
+                    <div>
+                        <h5 class="modal-title" id="addMemberModalLabel">
+                            <i class="bi bi-person-plus me-2"></i>Add New Member
+                        </h5>
+                        <small class="text-muted">Register a new committee member</small>
+                    </div>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+
+                <div class="modal-body">
+                    <div id="addMemberMessage" class="alert d-none" role="alert"></div>
+
+                    <div class="member-form-section">
+                        <div class="member-section-heading">
+                            <i class="bi bi-person-vcard"></i>
+                            <div>
+                                <h6>Basic Information</h6>
+                                <small>Personal and account details</small>
+                            </div>
+                        </div>
+
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label for="newMemberName" class="form-label">Full Name <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control" id="newMemberName" required maxlength="150" placeholder="Enter full name">
+                            </div>
+
+                            <div class="col-md-6">
+                                <label for="newMemberEmail" class="form-label">Email Address <span class="text-danger">*</span></label>
+                                <input type="email" class="form-control" id="newMemberEmail" required placeholder="name@example.com">
+                            </div>
+
+                            <div class="col-md-6">
+                                <label for="newMemberPassword" class="form-label">Password <span class="text-danger">*</span></label>
+                                <input type="password" class="form-control" id="newMemberPassword" minlength="8" required placeholder="Minimum 8 characters">
+                            </div>
+
+                            <div class="col-md-6">
+                                <label for="newMemberJoiningDate" class="form-label">Date of Joining</label>
+                                <input type="date" class="form-control" id="newMemberJoiningDate">
+                            </div>
+
+                            <div class="col-md-6">
+                                <label for="newMemberGender" class="form-label">Gender <span class="text-danger">*</span></label>
+                                <select class="form-select" id="newMemberGender" required>
+                                    <option value="">Select gender</option>
+                                    <option value="Male">Male</option>
+                                    <option value="Female">Female</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label">Member Code</label>
+                                <div class="form-control bg-light text-muted" aria-live="polite">
+                                    <i class="bi bi-magic me-1"></i> Generated automatically when saved
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="member-form-section">
+                        <div class="member-section-heading">
+                            <i class="bi bi-briefcase"></i>
+                            <div>
+                                <h6>Professional Information</h6>
+                                <small>Committee role and professional expertise</small>
+                            </div>
+                        </div>
+
+                        <div class="row g-3">
+                            <div class="col-md-12">
+                                <label for="newMemberDesignation" class="form-label">Designation <span class="text-danger">*</span></label>
+                                <select class="form-select" id="newMemberDesignation" required>
+                                    <option value="">Loading designations...</option>
+                                </select>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <div class="member-form-section">
+                        <div class="member-section-heading">
+                            <i class="bi bi-geo-alt"></i>
+                            <div>
+                                <h6>Location Information</h6>
+                                <small>Country, district and address</small>
+                            </div>
+                        </div>
+
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label for="newMemberCountry" class="form-label">Country <span class="text-danger">*</span></label>
+                                <select class="form-select" id="newMemberCountry" required>
+                                    <option value="">Loading countries...</option>
+                                </select>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label for="newMemberDistrict" class="form-label">District <span class="text-danger">*</span></label>
+                                <select class="form-select" id="newMemberDistrict" required disabled>
+                                    <option value="">Select country first</option>
+                                </select>
+                            </div>
+
+                            <div class="col-12">
+                                <label for="newMemberAddress" class="form-label">Address</label>
+                                <textarea class="form-control" id="newMemberAddress" rows="2" placeholder="Enter full address"></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="member-form-section">
+                        <div class="member-section-heading">
+                            <i class="bi bi-card-text"></i>
+                            <div>
+                                <h6>Additional Information</h6>
+                                <small>Biography, photo, documents and account status</small>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="newMemberBio" class="form-label">Short Biography</label>
+                            <textarea class="form-control" id="newMemberBio" rows="4" placeholder="Write a short biography"></textarea>
+                        </div>
+
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label for="newMemberProfilePicture" class="form-label">Profile Picture</label>
+                                <input type="file" class="form-control" id="newMemberProfilePicture" accept="image/jpeg,image/png,image/webp">
+                                <small class="text-muted">JPEG, PNG or WebP. Maximum 5 MB.</small>
+                                <div id="newMemberPicturePreviewContainer" class="mt-3 d-none">
+                                    <img id="newMemberPicturePreview" src="" alt="Profile picture preview" class="member-picture-preview">
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label">Account Status</label>
+                                <div class="form-check form-switch member-status-switch">
+                                    <input class="form-check-input" type="checkbox" role="switch" id="newMemberIsActive" checked>
+                                    <label class="form-check-label" for="newMemberIsActive">Active Member</label>
+                                </div>
+                                <small class="text-muted">Active members can access their accounts.</small>
+                            </div>
+                        </div>
+
+                        <div class="mt-4">
+                            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-2">
+                                <label class="form-label mb-0">Member Documents</label>
+                                <button type="button" class="btn btn-sm btn-outline-primary" id="addMemberDocumentRow">
+                                    <i class="bi bi-plus-circle me-1"></i>Add Document
+                                </button>
+                            </div>
+
+                            <div id="newMemberDocumentsContainer">
+                                <div class="row g-2 align-items-end member-document-row mb-2">
+                                    <div class="col-md-4">
+                                        <label class="form-label">Document Type</label>
+                                        <select class="form-select member-document-type">
+                                            <option value="National ID">National ID</option>
+                                            <option value="Passport">Passport</option>
+                                            <option value="Certificate">Certificate</option>
+                                            <option value="Membership Document">Membership Document</option>
+                                            <option value="Other">Other</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-7">
+                                        <label class="form-label">Choose File</label>
+                                        <input type="file" class="form-control member-document-file" accept=".pdf,.jpg,.jpeg,.png,.doc,.docx">
+                                    </div>
+                                    <div class="col-md-1">
+                                        <button type="button" class="btn btn-outline-danger btn-sm remove-member-document" disabled aria-label="Remove document row">
+                                            <i class="bi bi-trash"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                            <small class="text-muted">PDF, JPG, PNG, DOC or DOCX. Maximum 10 MB per file, 50 MB total, up to 10 documents.</small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-primary" id="saveNewMemberButton">
+                        <i class="bi bi-person-plus me-1"></i>Create Member
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+<!-- END ADD MEMBER MODAL -->
+<!-- EDIT MEMBER MODAL -->
+<div class="modal fade" id="editMemberModal" tabindex="-1" aria-labelledby="editMemberModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content">
+            <form id="editMemberForm">
+                <input type="hidden" id="editMemberId">
+
+                <div class="modal-header">
+                    <h5 class="modal-title" id="editMemberModalLabel">
+                        <i class="bi bi-pencil-square me-2"></i>Edit Member
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+
+                <div class="modal-body">
+                    <div id="editMemberMessage" class="alert d-none"></div>
+
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label for="editMemberName" class="form-label">Full Name</label>
+                            <input type="text" class="form-control" id="editMemberName" required minlength="2">
+                        </div>
+
+                        <div class="col-md-6">
+                            <label for="editMemberEmail" class="form-label">Email</label>
+                            <input type="email" class="form-control" id="editMemberEmail" required>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label for="editMemberPassword" class="form-label">New Password (optional)</label>
+                            <input type="password" class="form-control" id="editMemberPassword" minlength="8" maxlength="128" autocomplete="new-password">
+                            <small class="text-muted">Leave blank to keep the current password.</small>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label for="editMemberDesignation" class="form-label">Designation</label>
+                            <select class="form-select" id="editMemberDesignation" required>
+                                <option value="">Select Designation</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label for="editMemberJoiningDate" class="form-label">Joining Date</label>
+                            <input type="date" class="form-control" id="editMemberJoiningDate">
+                        </div>
+
+                        <div class="col-md-6">
+                            <label for="editMemberGender" class="form-label">Gender</label>
+                            <select class="form-select" id="editMemberGender">
+                                <option value="">Select Gender</option>
+                                <option value="Male">Male</option>
+                                <option value="Female">Female</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label for="editMemberCountry" class="form-label">Country</label>
+                            <select class="form-select" id="editMemberCountry" required>
+                                <option value="">Select Country</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label for="editMemberDistrict" class="form-label">District</label>
+                            <select class="form-select" id="editMemberDistrict" required>
+                                <option value="">Select District</option>
+                            </select>
+                        </div>
+
+                        <div class="col-12">
+                            <label for="editMemberAddress" class="form-label">Address</label>
+                            <textarea class="form-control" id="editMemberAddress" rows="2"></textarea>
+                        </div>
+
+                        <div class="col-12">
+                            <label for="editMemberBio" class="form-label">Short Biography</label>
+                            <textarea class="form-control" id="editMemberBio" rows="3"></textarea>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label for="editMemberIsActive" class="form-label">Account Status</label>
+                            <select class="form-select" id="editMemberIsActive" required>
+                                <option value="true">Active</option>
+                                <option value="false">Inactive</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-primary" id="saveEditMemberButton">
+                        <i class="bi bi-check-circle me-1"></i>Save Changes
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+<!-- END EDIT MEMBER MODAL -->
+
+<!-- MEMBER DETAILS MODAL -->
+<div class="modal fade" id="memberDetailsModal" tabindex="-1" aria-labelledby="memberDetailsModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h5 class="modal-title" id="memberDetailsModalLabel">
+                    Member Details
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+
+            <div class="modal-body">
+                <dl class="row mb-0">
+
+                    <dt class="col-sm-4">Member Code</dt>
+                    <dd class="col-sm-8" id="detailCode">-</dd>
+
+                    <dt class="col-sm-4">Full Name</dt>
+                    <dd class="col-sm-8" id="detailName">-</dd>
+
+                    <dt class="col-sm-4">Email</dt>
+                    <dd class="col-sm-8" id="detailEmail">-</dd>
+
+                    <dt class="col-sm-4">Designation</dt>
+                    <dd class="col-sm-8" id="detailDesignation">-</dd>
+
+                    <dt class="col-sm-4">Gender</dt>
+                    <dd class="col-sm-8" id="detailGender">-</dd>
+
+                    <dt class="col-sm-4">Date of Joining</dt>
+                    <dd class="col-sm-8" id="detailJoiningDate">-</dd>
+
+                    <dt class="col-sm-4">Address</dt>
+                    <dd class="col-sm-8" id="detailAddress">-</dd>
+
+                    <dt class="col-sm-4">Biography</dt>
+                    <dd class="col-sm-8" id="detailBio">-</dd>
+
+                    <dt class="col-sm-4">Account Status</dt>
+                    <dd class="col-sm-8" id="detailStatus">-</dd>
+
+                </dl>
+            </div>
+
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                    Close
+                </button>
+            </div>
+
+        </div>
+    </div>
+</div>
+<!-- END MEMBER DETAILS MODAL -->
+<!-- IMPORTANT: Load jQuery before app.js -->
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+<!-- Bootstrap JavaScript -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/flatpickr.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/summernote@0.9.1/dist/summernote-lite.min.js"></script>
+
+<!-- Existing application JavaScript -->
+<script src="app.js"></script>
+
+<!-- Alpine.js -->
+<script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.8/dist/cdn.min.js"></script>
+
+</body>
+</html>
+
+
+
+
+
+

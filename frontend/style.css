@@ -1,0 +1,954 @@
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: Arial, Helvetica, sans-serif;
+    background: linear-gradient(135deg, #e8f0ff, #f5f7fb);
+}
+
+.login-container {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.login-card {
+    background: white;
+    width: 100%;
+    max-width: 430px;
+    padding: 40px;
+    border-radius: 18px;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.10);
+    text-align: center;
+}
+
+.logo-container {
+    width: 75px;
+    height: 75px;
+    background: #0d6efd;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 18px;
+    margin: 0 auto 20px;
+    font-size: 32px;
+}
+
+.login-card h2 {
+    font-weight: 700;
+    color: #212529;
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    color: #6c757d;
+    margin-bottom: 30px;
+    font-size: 14px;
+}
+
+.form-label {
+    font-weight: 600;
+    color: #343a40;
+}
+
+.form-control {
+    padding: 12px;
+}
+
+.input-group-text {
+    background: #f8f9fa;
+    color: #6c757d;
+}
+
+.login-btn {
+    padding: 12px;
+    font-weight: 600;
+    border-radius: 8px;
+}
+
+.login-footer {
+    margin-top: 25px;
+    color: #6c757d;
+    font-size: 13px;
+}
+
+@media (max-width: 576px) {
+    .login-card {
+        padding: 25px;
+    }
+}
+
+/* Add Member modal scrolling */
+#addMemberModal .modal-dialog {
+    max-height: calc(100vh - 1rem);
+    margin-top: 0.5rem;
+    margin-bottom: 0.5rem;
+}
+
+#addMemberModal .modal-content {
+    max-height: calc(100vh - 1rem);
+    overflow: hidden;
+}
+
+#addMemberModal .modal-body {
+    overflow-y: auto;
+    min-height: 0;
+}
+
+#addMemberModal .modal-footer {
+    flex-shrink: 0;
+}
+/* Fix Add Member modal scrolling when its form wraps the modal sections */
+#addMemberModal .modal-dialog {
+    height: calc(100% - 1rem);
+    max-height: calc(100vh - 1rem);
+}
+
+#addMemberModal .modal-content {
+    height: 100%;
+    max-height: 100%;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+#addMemberModal #addMemberForm {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: hidden;
+}
+
+#addMemberModal .modal-header,
+#addMemberModal .modal-footer {
+    flex-shrink: 0;
+}
+
+#addMemberModal .modal-body {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+
+/* ==========================================
+   EDIT MEMBER MODAL SCROLLING
+========================================== */
+
+#editMemberModal .modal-dialog {
+    height: calc(100% - 1rem);
+    max-height: calc(100vh - 1rem);
+    margin-top: 0.5rem;
+    margin-bottom: 0.5rem;
+}
+
+#editMemberModal .modal-content {
+    height: 100%;
+    max-height: 100%;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+#editMemberModal #editMemberForm {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: hidden;
+}
+
+#editMemberModal .modal-header,
+#editMemberModal .modal-footer {
+    flex-shrink: 0;
+}
+
+#editMemberModal .modal-body {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+
+/* COMMITTEE MEMBER FORM REDESIGN */
+
+/* COMMITTEE MEMBER FORM REDESIGN */
+.member-form-section {
+    background: #ffffff;
+    border: 1px solid #e5eaf1;
+    border-radius: 12px;
+    padding: 22px;
+    margin-bottom: 22px;
+    box-shadow: 0 2px 8px rgba(15, 35, 65, 0.035);
+}
+
+.member-section-heading {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding-bottom: 16px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid #edf0f5;
+}
+
+.member-section-heading > i {
+    width: 42px;
+    height: 42px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    border-radius: 10px;
+    background: #edf3fb;
+    color: #183b68;
+    font-size: 1.25rem;
+}
+
+.member-section-heading h6 {
+    margin: 0 0 3px;
+    color: #18304f;
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+.member-section-heading small {
+    color: #78879a;
+    font-size: 0.82rem;
+}
+
+#addMemberModal .form-label {
+    color: #34445a;
+    font-size: 0.88rem;
+    font-weight: 600;
+    margin-bottom: 7px;
+}
+
+#addMemberModal .form-control,
+#addMemberModal .form-select {
+    min-height: 42px;
+    border-color: #dce3ec;
+    border-radius: 7px;
+    font-size: 0.9rem;
+}
+
+#addMemberModal textarea.form-control {
+    min-height: 85px;
+}
+
+#addMemberModal .form-control:focus,
+#addMemberModal .form-select:focus {
+    border-color: #557ba8;
+    box-shadow: 0 0 0 0.2rem rgba(35, 78, 126, 0.12);
+}
+
+#addMemberModal .select2-container {
+    width: 100% !important;
+}
+
+#addMemberModal .select2-container--bootstrap-5 .select2-selection {
+    min-height: 42px;
+    border-color: #dce3ec;
+    border-radius: 7px;
+}
+
+#addMemberModal .select2-container--bootstrap-5 .select2-selection--multiple {
+    min-height: 42px;
+}
+
+.member-picture-preview {
+    width: 112px;
+    height: 112px;
+    object-fit: cover;
+    border: 3px solid #e5eaf1;
+    border-radius: 12px;
+    background: #f5f7fa;
+}
+
+.member-status-switch {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 42px;
+    padding: 8px 12px 8px 42px;
+    border: 1px solid #dce3ec;
+    border-radius: 7px;
+    background: #f8fafc;
+}
+
+.member-status-switch .form-check-input {
+    cursor: pointer;
+    width: 2.5em;
+    height: 1.3em;
+    margin-left: -2.2em;
+}
+
+.member-status-switch .form-check-input:checked {
+    background-color: #198754;
+    border-color: #198754;
+}
+
+.member-status-switch .form-check-label {
+    color: #34445a;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.member-document-row {
+    padding: 12px;
+    border: 1px solid #e5eaf1;
+    border-radius: 9px;
+    background: #f9fbfd;
+}
+
+.member-document-row .form-label {
+    font-size: 0.82rem !important;
+}
+
+#addMemberModal .modal-header {
+    background: #f8fafc;
+    border-bottom: 1px solid #e5eaf1;
+}
+
+#addMemberModal .modal-title {
+    color: #18304f;
+    font-weight: 700;
+}
+
+#addMemberModal .modal-footer {
+    background: #f8fafc;
+    border-top: 1px solid #e5eaf1;
+}
+
+#addMemberModal #saveNewMemberButton {
+    min-width: 145px;
+    font-weight: 600;
+}
+
+@media (max-width: 767.98px) {
+    .member-form-section {
+        padding: 15px;
+        margin-bottom: 16px;
+    }
+
+    .member-section-heading {
+        margin-bottom: 15px;
+    }
+
+    .member-document-row > div {
+        margin-bottom: 8px;
+    }
+
+    #addMemberModal .modal-dialog {
+        margin: 0.35rem;
+    }
+}
+
+/* ==========================================
+   COMMITTEE MEMBER DIRECTORY
+   Scoped styles; existing member forms remain unchanged.
+========================================== */
+
+#dashboardView {
+    min-height: 100vh;
+    background: #f3f6fa;
+}
+
+.committee-navbar {
+    background-color: #18304f !important;
+}
+
+.committee-navbar .navbar-brand {
+    font-weight: 700;
+    letter-spacing: 0.2px;
+}
+
+.dashboard-page-heading {
+    color: #18304f;
+    font-weight: 700;
+}
+
+#memberManagementCard {
+    border: 1px solid #e5eaf1;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+#memberManagementCard > .card-body {
+    padding: 22px;
+}
+
+#memberManagementCard h5 {
+    color: #18304f;
+    font-weight: 700;
+}
+
+#memberManagementCard #memberSearch {
+    min-height: 42px;
+    border-color: #dce3ec;
+    border-radius: 7px;
+}
+
+#memberManagementCard #memberSearch:focus {
+    border-color: #557ba8;
+    box-shadow: 0 0 0 0.2rem rgba(35, 78, 126, 0.12);
+}
+
+#memberManagementCard .table {
+    margin-bottom: 0;
+    font-size: 0.88rem;
+}
+
+#memberManagementCard .table thead th {
+    padding: 13px 12px;
+    color: #34445a;
+    background: #f3f6fa;
+    border-bottom: 1px solid #e2e8f0;
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+#memberManagementCard .table tbody td {
+    padding: 13px 12px;
+    vertical-align: middle;
+    border-color: #edf0f5;
+}
+
+#memberManagementCard .member-code {
+    color: #244c78;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+#memberManagementCard .member-name {
+    color: #26384d;
+    font-weight: 600;
+    min-width: 130px;
+}
+
+#memberManagementCard .member-specialists {
+    min-width: 120px;
+}
+
+#memberManagementCard .member-action-button {
+    width: 32px;
+    height: 32px;
+    padding: 3px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 6px;
+}
+
+#memberManagementCard #membersPagination .pagination {
+    gap: 3px;
+}
+
+#memberManagementCard #membersPagination .page-link {
+    border-radius: 5px;
+    color: #244c78;
+}
+
+#memberManagementCard #membersPagination .active .page-link {
+    background: #18304f;
+    border-color: #18304f;
+    color: #ffffff;
+}
+
+@media (max-width: 767.98px) {
+    #memberManagementCard > .card-body {
+        padding: 15px;
+    }
+
+    #memberManagementCard .table {
+        min-width: 950px;
+    }
+}
+
+/* ==========================================
+   COLLEAGUE DESIGN MATCH - COMPACT LAYOUT
+========================================== */
+
+/* Add Member: simple sections instead of large cards */
+#addMemberModal .member-form-section {
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    padding: 0;
+    margin-bottom: 15px;
+    box-shadow: none;
+}
+
+#addMemberModal .member-section-heading {
+    gap: 0;
+    padding-bottom: 7px;
+    margin-bottom: 10px;
+    border-bottom: 1px solid #dee2e6;
+}
+
+#addMemberModal .member-section-heading > i,
+#addMemberModal .member-section-heading small {
+    display: none;
+}
+
+#addMemberModal .member-section-heading h6 {
+    color: #26384d;
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin: 0;
+}
+
+#addMemberModal .form-label {
+    color: #343a40;
+    font-size: 0.78rem;
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+#addMemberModal .form-control,
+#addMemberModal .form-select {
+    min-height: 34px;
+    padding: 5px 8px;
+    border-radius: 4px;
+    font-size: 0.82rem;
+}
+
+#addMemberModal textarea.form-control {
+    min-height: 75px;
+}
+
+#addMemberModal .select2-container--bootstrap-5 .select2-selection {
+    min-height: 34px;
+    border-radius: 4px;
+    font-size: 0.82rem;
+}
+
+#addMemberModal .select2-container--bootstrap-5 .select2-selection--multiple {
+    min-height: 42px;
+}
+
+/* Basic Information: three columns on desktop */
+#addMemberModal .modal-body > .member-form-section:nth-of-type(2) .row > [class*="col-"] {
+    flex: 0 0 33.333333%;
+    max-width: 33.333333%;
+}
+
+/* Compact document rows */
+#addMemberModal .member-document-row {
+    padding: 8px;
+    border-radius: 5px;
+    background: #fafbfc;
+}
+
+#addMemberModal .member-document-row .form-label {
+    font-size: 0.75rem !important;
+}
+
+/* Directory: reduce unnecessary whitespace */
+#memberManagementCard > .card-body {
+    padding: 18px;
+}
+
+#memberManagementCard .table thead th {
+    padding: 9px 10px;
+    font-size: 0.76rem;
+}
+
+#memberManagementCard .table tbody td {
+    padding: 9px 10px;
+}
+
+#memberManagementCard .table {
+    font-size: 0.84rem;
+}
+
+/* Responsive form layout */
+@media (max-width: 767.98px) {
+    #addMemberModal .modal-body > .member-form-section:nth-of-type(2) .row > [class*="col-"] {
+        flex: 0 0 50%;
+        max-width: 50%;
+    }
+
+    #memberManagementCard > .card-body {
+        padding: 14px;
+    }
+}
+
+@media (max-width: 575.98px) {
+    #addMemberModal .modal-body > .member-form-section:nth-of-type(2) .row > [class*="col-"] {
+        flex: 0 0 100%;
+        max-width: 100%;
+    }
+}
+
+/* ==========================================
+   PROFESSIONAL LOGIN PAGE
+========================================== */
+
+body:has(#loginView:not(.d-none)) > .container {
+    max-width: none;
+    width: 100%;
+    padding-left: 24px;
+    padding-right: 24px;
+}
+
+.login-screen {
+    min-height: calc(100vh - 6rem);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.login-shell {
+    width: 100%;
+    max-width: 1080px;
+    min-height: 620px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: #ffffff;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 18px 55px rgba(15, 35, 65, 0.12);
+}
+
+/* LEFT BRANDING PANEL */
+
+.login-brand-panel {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 65px 55px 35px;
+    color: #ffffff;
+    background: linear-gradient(145deg, #102b50, #173e70);
+    overflow: hidden;
+}
+
+.login-brand-panel::before,
+.login-brand-panel::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    pointer-events: none;
+}
+
+.login-brand-panel::before {
+    width: 350px;
+    height: 350px;
+    top: -170px;
+    right: -150px;
+}
+
+.login-brand-panel::after {
+    width: 280px;
+    height: 280px;
+    bottom: -150px;
+    left: -120px;
+}
+
+.login-brand-content {
+    position: relative;
+    z-index: 1;
+}
+
+.login-brand-logo {
+    width: 68px;
+    height: 68px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 35px;
+    border-radius: 17px;
+    background: rgba(255, 255, 255, 0.14);
+    color: #ffffff;
+    font-size: 32px;
+}
+
+.login-brand-label {
+    margin-bottom: 15px;
+    color: #a9c9f1;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+}
+
+.login-brand-panel h1 {
+    margin-bottom: 22px;
+    color: #ffffff;
+    font-size: 34px;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.login-brand-description {
+    max-width: 390px;
+    color: #d0dcec;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+.login-brand-divider {
+    width: 55px;
+    height: 3px;
+    margin: 35px 0;
+    border-radius: 5px;
+    background: #8db9ed;
+}
+
+.login-brand-feature {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    margin-bottom: 19px;
+    color: #e6edf7;
+    font-size: 14px;
+}
+
+.login-brand-feature i {
+    color: #9fc8f5;
+    font-size: 19px;
+}
+
+.login-brand-footer {
+    position: relative;
+    z-index: 1;
+    color: #a9bfd9;
+    font-size: 12px;
+}
+
+/* RIGHT LOGIN PANEL */
+
+.login-form-panel {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 55px 65px;
+    background: #ffffff;
+}
+
+.login-form-content {
+    width: 100%;
+    max-width: 370px;
+}
+
+.login-mobile-logo {
+    display: none;
+}
+
+.login-heading {
+    margin-bottom: 38px;
+}
+
+.login-eyebrow {
+    display: block;
+    margin-bottom: 12px;
+    color: #2864a5;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.login-heading h2 {
+    margin-bottom: 12px;
+    color: #172b46;
+    font-size: 27px;
+    font-weight: 700;
+}
+
+.login-heading p {
+    margin-bottom: 0;
+    color: #7b8797;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.login-field .form-label {
+    display: block;
+    margin-bottom: 9px;
+    color: #26384f;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.login-input-wrapper,
+.login-password-wrapper {
+    min-height: 52px;
+    border: 1px solid #dce3ed;
+    border-radius: 9px;
+    background: #ffffff;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.login-input-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.login-input-wrapper > i {
+    position: absolute;
+    left: 16px;
+    color: #8291a5;
+    font-size: 17px;
+    pointer-events: none;
+}
+
+.login-input-wrapper .form-control {
+    height: 50px;
+    padding-left: 45px;
+    border: none;
+    border-radius: 9px;
+    background: transparent;
+    box-shadow: none;
+    font-size: 13px;
+}
+
+.login-password-wrapper {
+    overflow: hidden;
+}
+
+.login-password-wrapper:focus-within,
+.login-input-wrapper:focus-within {
+    border-color: #2864a5;
+    box-shadow: 0 0 0 3px rgba(40, 100, 165, 0.10);
+}
+
+.login-password-wrapper .input-group-text {
+    padding-left: 16px;
+    padding-right: 12px;
+    border: none;
+    background: #ffffff;
+    color: #8291a5;
+}
+
+.login-password-wrapper .form-control {
+    min-height: 50px;
+    border: none;
+    box-shadow: none;
+    font-size: 13px;
+}
+
+.login-password-toggle {
+    min-width: 48px;
+    border: none;
+    background: #ffffff;
+    color: #8291a5;
+}
+
+.login-password-toggle:hover {
+    background: #f5f7fa;
+    color: #173e70;
+}
+
+.login-submit {
+    min-height: 52px;
+    margin-top: 7px;
+    border: none;
+    border-radius: 9px;
+    background: #173e70;
+    font-size: 14px;
+    font-weight: 600;
+    transition: background 0.2s, transform 0.2s;
+}
+
+.login-submit:hover,
+.login-submit:focus {
+    background: #102b50;
+}
+
+.login-submit:active {
+    transform: translateY(1px);
+}
+
+.login-submit:disabled {
+    background: #526f92;
+}
+
+.login-error {
+    font-size: 13px;
+}
+
+.login-security-note {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 30px;
+    color: #8995a5;
+    font-size: 11px;
+    text-align: center;
+}
+
+.login-security-note i {
+    color: #3878b8;
+    font-size: 15px;
+}
+
+/* RESPONSIVE LOGIN PAGE */
+
+@media (max-width: 768px) {
+
+    body:has(#loginView:not(.d-none)) > .container {
+        padding-left: 15px;
+        padding-right: 15px;
+    }
+
+    .login-screen {
+        min-height: calc(100vh - 6rem);
+    }
+
+    .login-shell {
+        max-width: 480px;
+        min-height: auto;
+        grid-template-columns: 1fr;
+    }
+
+    .login-brand-panel {
+        display: none;
+    }
+
+    .login-form-panel {
+        padding: 45px 30px;
+    }
+
+    .login-mobile-logo {
+        width: 58px;
+        height: 58px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 28px;
+        border-radius: 15px;
+        background: #173e70;
+        color: #ffffff;
+        font-size: 27px;
+    }
+
+    .login-heading {
+        margin-bottom: 30px;
+    }
+
+    .login-heading h2 {
+        font-size: 24px;
+    }
+
+}
+
+@media (max-width: 400px) {
+
+    .login-form-panel {
+        padding: 35px 22px;
+    }
+
+    .login-heading h2 {
+        font-size: 22px;
+    }
+
+}
+
+/* END PROFESSIONAL LOGIN PAGE */
