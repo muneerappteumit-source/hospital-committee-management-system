@@ -1,4 +1,4 @@
-# Hospital Committee Management System
+﻿# Hospital Committee Management System
 
 A web-based Hospital Committee Management System built with FastAPI, MySQL, SQLAlchemy, Bootstrap 5, jQuery, and JavaScript.
 
@@ -142,6 +142,22 @@ All reporting endpoints require administrator authentication.
 | GET | `/api/reports/member-details/` | Detailed member report |
 
 The reporting APIs return JSON responses.
+
+### PDF Report Downloads
+
+The system also generates downloadable PDF reports using ReportLab.
+
+All five PDF endpoints require administrator authentication:
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/api/reports/member-summary/pdf/` | Member summary PDF |
+| GET | `/api/reports/by-designation/pdf/` | Designation report PDF |
+| GET | `/api/reports/by-district/pdf/` | District report PDF |
+| GET | `/api/reports/gender-summary/pdf/` | Gender summary PDF |
+| GET | `/api/reports/member-details/pdf/` | Detailed member report PDF |
+
+The administrator dashboard provides five corresponding PDF download buttons. Regular members cannot access the Reports card, and the backend independently enforces administrator authorization.
 
 ## Reporting Architecture
 

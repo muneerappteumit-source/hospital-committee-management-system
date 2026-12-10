@@ -1,4 +1,4 @@
-
+﻿
 document.addEventListener('alpine:init', () => {
 
     Alpine.data('loginApp', () => ({
@@ -137,7 +137,8 @@ function showDashboard(user) {
 
     currentProfile = user;
 
-    $('#addMemberButton').toggleClass('d-none', user.is_admin !== true);
+    $('#addMemberButton').toggleClass('d-none', user.is_admin !== true);
+    $("#reportsCard").toggleClass("d-none", user.is_admin !== true);
 
     $('#dashboardName').text(user.name || 'Member');
 
@@ -2563,5 +2564,83 @@ $('#adminAttachmentsTableBody').on('click', '.admin-delete-attachment', function
     });
 });
 
+// Download an administrator report as a PDF.
+$('.report-download-button').on('click', function () {
+
+    if (!currentProfile || currentProfile.is_admin !== true) {
+        return;
+    }
+
+    const reports = {
+        'member-summary': {
+            endpoint: 'member-summary',
+            filename: 'member-summary.pdf'
+        },
+        'by-designation': {
+            endpoint: 'by-designation',
+            filename: 'members-by-designation.pdf'
+        },
+        'by-district': {
+            endpoint: 'by-district',
+            filename: 'members-by-district.pdf'
+        },
+        'gender-summary': {
+            endpoint: 'gender-summary',
+            filename: 'member-gender-summary.pdf'
+        },
+        'member-details': {
+            endpoint: 'member-details',
+            filename: 'member-details.pdf'
+        }
+    };
+
+    const report = reports[$(this).data('report')];
+    const token = getToken();
+
+    if (!report || !token) {
+        alert('Unable to download the report. Please log in again.');
+        return;
+    }
+
+    const button = $(this);
+    const originalHtml = button.html();
+
+    button.prop('disabled', true).text('Generating PDF...');
+
+    $.ajax({
+        url: API_URL + '/reports/' + report.endpoint + '/pdf/',
+        method: 'GET',
+        headers: {
+            Authorization: 'Bearer ' + token
+        },
+        xhrFields: {
+            responseType: 'blob'
+        },
+        success: function (blob) {
+            const objectUrl = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+
+            link.href = objectUrl;
+            link.download = report.filename;
+
+            document.body.appendChild(link);
+            link.click();
+            link.remove();
+
+            URL.revokeObjectURL(objectUrl);
+        },
+        error: function () {
+            alert('Could not generate or download this PDF report.');
+        },
+        complete: function () {
+            button.prop('disabled', false).html(originalHtml);
+        }
+    });
 
 });
+
+
+
+});
+
+
