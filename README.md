@@ -1,4 +1,4 @@
-﻿# Hospital Committee Management System
+# Hospital Committee Management System
 
 A web-based Hospital Committee Management System built with FastAPI, MySQL, SQLAlchemy, Bootstrap 5, jQuery, and JavaScript.
 
@@ -30,16 +30,28 @@ A web-based Hospital Committee Management System built with FastAPI, MySQL, SQLA
 
 ## Database
 
+The application uses an existing MySQL 8 database named `committee_management`.
+
 The application ORM uses six tables:
 
-1. countries
-2. designations
-3. districts
-4. member_attachments
-5. members
-6. specialists
+1. `countries`
+2. `designations`
+3. `districts`
+4. `member_attachments`
+5. `members`
+6. `specialists`
 
-The existing MySQL database is used without automatic schema creation or migration.
+The database schema and required reference data must be prepared before running the application. The application does not automatically create tables or perform database migrations.
+
+### Database Prerequisites
+
+Before installing the stored procedures:
+
+- Create the `committee_management` database.
+- Ensure all six application tables exist with the expected schema.
+- Populate the required reference data, including countries, designations, districts, and specialists.
+- Configure the database connection in `.env`.
+- Ensure the database user has permission to create stored procedures.
 
 ### Stored Procedures
 
@@ -57,13 +69,22 @@ All five procedures use `SQL SECURITY INVOKER` and `READS SQL DATA`.
 
 ### Installing Stored Procedures
 
-After configuring the database connection and installing dependencies, run:
+After preparing the database, configuring the environment, and installing dependencies, run:
 
 ```powershell
 python .\scripts\create_stored_procedures.py
 ```
 
-The script checks for existing procedures with the same names before creating them. It does not create or modify application tables or member records.
+The installation script:
+
+- Verifies that the selected database is `committee_management`.
+- Checks for existing procedures with the same names.
+- Stops before creating anything if conflicting procedures already exist.
+- Creates and commits each stored procedure individually.
+
+The script does not create or modify application tables, insert reference data, or modify member records.
+
+If procedure creation fails partway through, previously created procedures remain in the database. Resolve the issue and check the existing procedures before attempting installation again.
 
 ## Installation
 
@@ -115,6 +136,10 @@ python -m http.server 5500
 
 Frontend: http://127.0.0.1:5500
 
+The frontend currently connects to the backend API at
+`http://127.0.0.1:8000/api`. If the backend runs on a different
+host or port, update the API URL configuration in `frontend/app.js`.
+
 ## Main Features
 
 - Administrator authentication
@@ -128,6 +153,14 @@ Frontend: http://127.0.0.1:5500
 - Protected API endpoints
 - Stored procedure-based reporting
 - Administrator-only reporting APIs
+
+### File Storage
+
+- Profile pictures are stored in `uploads/profile_pictures/`.
+- Member documents are stored in `uploads/member_documents/`.
+- The application creates the required directories automatically when needed.
+- Uploaded files are excluded from Git through `.gitignore`.
+- Member documents are accessed through protected API endpoints rather than public static file access.
 
 ## Reporting APIs
 
@@ -185,3 +218,28 @@ The detailed member report does not return password or password-hash fields.
 - Do not commit virtual environments or private uploads.
 - Back up the database before manual schema changes.
 - Run the stored procedure installation script against the intended database.
+
+## Running Automated Tests
+
+The project uses pytest and FastAPI TestClient for automated testing.
+
+Install the project dependencies:
+
+```powershell
+python -m pip install -r requirements.txt
+```
+
+Run the test suite:
+
+```powershell
+python -m pytest -v
+```
+
+The automated tests cover:
+
+- API root and health endpoints
+- Reporting API authentication
+- Administrator authorization
+- Password hashing and verification
+- JWT access token generation and verification
+- Invalid JWT rejection

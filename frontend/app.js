@@ -1,4 +1,4 @@
-﻿
+
 document.addEventListener('alpine:init', () => {
 
     Alpine.data('loginApp', () => ({
@@ -1338,7 +1338,7 @@ $(document).on('click', '.delete-member-button', function () {
     deleteButton.prop('disabled', true);
 
     $.ajax({
-        url: API_BASE_URL + '/members/' + memberId,
+        url: API_URL + '/members/' + memberId,
         method: 'DELETE',
         headers: {
             Authorization: 'Bearer ' + token
