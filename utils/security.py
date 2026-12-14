@@ -31,7 +31,7 @@ def _get_jwt_settings():
     secret_key = os.getenv("JWT_SECRET_KEY")
     algorithm = os.getenv("JWT_ALGORITHM", "HS256")
     expire_minutes = int(
-        os.getenv("ACCESS_TOKEN_EXPIRE_MINUTES", "30")
+        os.getenv("JWT_ACCESS_TOKEN_EXPIRE_MINUTES", "30")
     )
 
     if not secret_key or len(secret_key) < 32:
@@ -46,7 +46,7 @@ def _get_jwt_settings():
 
     if expire_minutes <= 0:
         raise RuntimeError(
-            "ACCESS_TOKEN_EXPIRE_MINUTES must be greater than zero."
+            "JWT_ACCESS_TOKEN_EXPIRE_MINUTES must be greater than zero."
         )
 
     return secret_key, algorithm, expire_minutes
